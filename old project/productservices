@@ -1,0 +1,28 @@
+package services
+
+import (
+	"errors"
+
+	"github.com/fabioros/ddd/domain/entity"
+	"github.com/fabioros/ddd/infrastructure/persistence/datastore"
+)
+
+func Newproduct(product entity.Product) (bool, error) {
+
+	if product.StockProduct <= 0 && product.EnableProduct == true {
+		return false, errors.New("Produto zerado deve vir desativado")
+	}
+
+	if product.PriceProduct >= 10 {
+		product.PriceProduct = entity.ProductInput(product.PriceProduct)
+	}
+
+	returno := datastore.CreateProduct(product)
+
+	if returno == true {
+		return returno, nil
+	} else {
+		return returno, errors.New("Não foi possivel cadastrar")
+	}
+
+}
